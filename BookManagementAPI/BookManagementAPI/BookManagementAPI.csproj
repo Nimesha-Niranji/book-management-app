@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Prevent creation of an executable host (apphost.exe) to avoid file-locking during development -->
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.4" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.5" />
+  </ItemGroup>
+
+  <!-- Try to kill any running instance of the app before build to avoid file-lock issues during development -->
+  <Target Name="KillRunningApp" BeforeTargets="BeforeBuild">
+    <Exec Command="taskkill /f /im BookManagementAPI.exe" ContinueOnError="true" />
+  </Target>
+
+</Project>

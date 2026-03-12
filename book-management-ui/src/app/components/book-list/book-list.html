@@ -1,0 +1,38 @@
+<div class="list-container">
+  <div class="list-header">
+    <h2>Books Library</h2>
+    <p class="list-subtitle">Manage your book collection</p>
+  </div>
+
+  <div class="search-container">
+    <div class="filter-group">
+      <label class="filter-label" for="textSearch">Search:</label>
+      <input id="textSearch" type="text" placeholder="Title or author" [(ngModel)]="searchTerm" />
+    </div>
+    <div class="filter-group date-filters">
+      <label class="filter-label" for="fromDate">Published between</label>
+      <input id="fromDate" type="date" [(ngModel)]="fromDate" title="From publication date" />
+      <span class="dash">–</span>
+      <input id="toDate" type="date" [(ngModel)]="toDate" title="To publication date" />
+    </div>
+  </div>
+  <div class="cards-wrapper" *ngIf="displayedBooks.length > 0; else noBooks">
+    <div class="book-card" *ngFor="let book of displayedBooks">
+      <h3 class="title-cell">{{book.title}}</h3>
+      <p class="author">{{book.author}}</p>
+      <p class="isbn-cell">ISBN: {{book.isbn}}</p>
+      <p class="date-cell">Published: {{book.publicationDate | date: 'MMM dd, yyyy'}}</p>
+      <div class="card-actions">
+        <button class="edit-btn" (click)="editBook(book)" title="Edit book">Edit</button>
+        <button class="delete-btn" (click)="deleteBook(book.id)" title="Delete book">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noBooks>
+    <div class="empty-state">
+      <p class="empty-icon">📚</p>
+      <p class="empty-message">No books found. Add your first book to get started!</p>
+    </div>
+  </ng-template>
+</div>
